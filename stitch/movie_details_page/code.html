@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineBook - Movie Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2251ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex flex-col min-h-screen w-full max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Background Ambient Blur -->
+<div class="absolute top-0 left-0 right-0 h-[60vh] overflow-hidden pointer-events-none z-0">
+<div class="w-full h-full bg-cover bg-center blur-3xl opacity-30 scale-110" data-alt="Abstract blurred background colors matching movie theme" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCCcVZBhQDmdFC7IbZ5oGnoB3RSKA7FaCnZ08gLzidILzfcA32cWn5F2mYTme28y4f0uOUnLI5NiWSf6d-bjqnHzFTCipX0HAXa_TVbdfQmAcXeo0TWbWMrdIrrxAZPSIvHI0yCGIlxyTlbamVPeNekDsDi1R0R_QtV2mvzOhxxyM8wTdRCj8rN_UCftunWf36DmC9Kb07nr3nHQkdnXOMyaZzqNXtvlUDmpTGbzS1fXZgCZ2d72YoHJCLoNfLp-udAnKQNjcqeq_ps");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background-dark/80 to-background-dark"></div>
+</div>
+<!-- Header -->
+<header class="relative z-20 flex items-center justify-between p-6">
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-slate-200/10 dark:bg-white/10 backdrop-blur-md text-slate-900 dark:text-white transition hover:bg-white/20">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex gap-4">
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-slate-200/10 dark:bg-white/10 backdrop-blur-md text-slate-900 dark:text-white transition hover:bg-white/20 group">
+<span class="material-symbols-outlined transition-colors group-hover:text-red-500">favorite</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-slate-200/10 dark:bg-white/10 backdrop-blur-md text-slate-900 dark:text-white transition hover:bg-white/20">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</header>
+<!-- Main Content Scrollable Area -->
+<main class="relative z-10 flex-1 flex flex-col px-6 pb-32">
+<!-- Hero Poster Section -->
+<div class="flex justify-center mb-8 mt-2">
+<div class="relative w-64 aspect-[2/3] group perspective-1000">
+<!-- Glow effect behind poster -->
+<div class="absolute -inset-4 bg-primary/40 rounded-[2.5rem] blur-2xl transition duration-500 group-hover:bg-primary/60"></div>
+<!-- Poster Image -->
+<div class="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl ring-1 ring-white/10" style="transform: rotateX(2deg) rotateY(-2deg);">
+<img alt="Inception Movie Poster" class="w-full h-full object-cover" data-alt="Cinematic movie poster with sci-fi elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx9g8ibqJygnUocO_D1NenPA1zK0MAvTQExsNCuGumLJLDVsGoR8-bvm8G0z-N6cWIAgrutTrahrkwNc7ReDlItmTqMvxl9NracjCBB_V-y_DAiX_ENlFq7ckdbT3TBXbh5CBGUrJMbR3BaSJWAVG6nMfL19Fy0S30ahGUpO9rXZ0lIoGysc-4Tjv0XjSkLQCuKQ2K7CoY622nRl_aExaV-Gt3vcO8lsYgT8AnSOwM8Ippj0RLbKEgI9Shbpu7U59OWCIdjbt-8YJD"/>
+<!-- Play Button Overlay -->
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center ring-1 ring-white/50">
+<span class="material-symbols-outlined text-white text-3xl">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Title & Meta -->
+<div class="text-center mb-6 space-y-2">
+<h1 class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white drop-shadow-lg">Inception</h1>
+<div class="flex items-center justify-center gap-2 text-sm text-slate-500 dark:text-slate-400 font-medium">
+<span>2010</span>
+<span class="w-1 h-1 rounded-full bg-slate-500 dark:bg-slate-400"></span>
+<span>PG-13</span>
+<span class="w-1 h-1 rounded-full bg-slate-500 dark:bg-slate-400"></span>
+<span>2h 28m</span>
+</div>
+</div>
+<!-- Ratings & Genre -->
+<div class="flex flex-col items-center gap-6 mb-8">
+<!-- Star Rating -->
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/50 dark:bg-white/5 backdrop-blur-sm border border-slate-200 dark:border-white/10">
+<span class="material-symbols-outlined text-yellow-400 fill-1 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">4.9</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 border-l border-slate-300 dark:border-white/10 pl-2 ml-1">12k votes</span>
+</div>
+<!-- Genre Tags -->
+<div class="flex flex-wrap justify-center gap-3">
+<span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-transparent dark:border-white/5">SCI-FI</span>
+<span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-transparent dark:border-white/5">ACTION</span>
+<span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-transparent dark:border-white/5">THRILLER</span>
+</div>
+</div>
+<!-- Plot Summary -->
+<div class="mb-8">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Plot Summary</h3>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+                    A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O. But his past secrets may threaten the mission and his team.
+                    <button class="text-primary hover:text-blue-400 font-semibold ml-1">Read more</button>
+</p>
+</div>
+<!-- Cast Section -->
+<div class="mb-6">
+<div class="flex justify-between items-end mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Cast &amp; Crew</h3>
+<button class="text-xs font-semibold text-primary hover:text-blue-400">See All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-6 px-6">
+<!-- Actor 1 -->
+<div class="flex flex-col items-center space-y-2 min-w-[72px]">
+<div class="w-[72px] h-[72px] rounded-full p-0.5 bg-gradient-to-tr from-primary to-transparent">
+<img alt="Leonardo DiCaprio" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="Portrait of a male actor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFTifwDhPli-W6b-RE9tiF8lutcc1cUJZoysRXFtjpesqKL86y4NI5_l0oYp2R6Ou1ZTp2hV5jBnLfrELTkk6aSGMhjRYCOMjmBiQ9ZqG6L5eucHOO2-7tzxDEZ4H0LO2QhZebX89uUMtqKuNSPbWU_pAyu9qhrno1YAQKmhY47DHZ2MADLfdI3N49QxQwntgJf4rOTVsR2QTxUowUEGlgIosnst5_GDUVj4qVwVKqk-GiVY0BXMp_Xwewj7NiUrk3sps-KWs8Bl-y"/>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-900 dark:text-white truncate w-20">Leonardo</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 truncate w-20">Cobb</p>
+</div>
+</div>
+<!-- Actor 2 -->
+<div class="flex flex-col items-center space-y-2 min-w-[72px]">
+<div class="w-[72px] h-[72px] rounded-full p-0.5 bg-gradient-to-tr from-slate-700 to-transparent">
+<img alt="Elliot Page" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="Portrait of a female actor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArMMi-7VEqFllIEFuGk_B4XleKOckmPVFgZu_ul0l5JG73vdJIqMwmy0a4TSOnjSTtzAWZ-g4g-OxHQ1wZXyOJb94CTem9nGuLPU8-G0702hh-h972L6SdrafAqRNwsAitrrFDFUuUox98ztdj2AOGd8_x06SQ7MYBR91i1CYv_iChZmVRscsJqCxTYXJe1R1Jik6ZVEXzwyQFaQXf2CI1u0qcTZ11U5uunFCSP3aMyKk5S4fJliR1Jn7Lj4mTzZudtoe8D_G6b9JC"/>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-900 dark:text-white truncate w-20">Elliot</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 truncate w-20">Ariadne</p>
+</div>
+</div>
+<!-- Actor 3 -->
+<div class="flex flex-col items-center space-y-2 min-w-[72px]">
+<div class="w-[72px] h-[72px] rounded-full p-0.5 bg-gradient-to-tr from-slate-700 to-transparent">
+<img alt="Joseph Gordon-Levitt" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="Portrait of a male actor looking serious" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqdUQfxDj9_jzgPcpdGanu49LczpPN3s72tfG1enMwUJM1wFxXLR-nW50_-nEVCrE_g6z6ixzFxMyFzxE9N02jA4kMo0z4H9EcdibyIMUaNxAFbnQ5_QYi9i-NllBboqqc4tuHekYMG-wlNMO556dRmHtQhxFYYYkWjzRgyppTdUYn5zbhTPrFS96OsGuWxdL4F5rKdjDeZYQrGjA5LsAVl3DTTbwsQZ1mC7ADKe25Fw12MYiFuzk-pBaPnf0MDMMggSjb14PI77RK"/>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-900 dark:text-white truncate w-20">Joseph</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 truncate w-20">Arthur</p>
+</div>
+</div>
+<!-- Actor 4 -->
+<div class="flex flex-col items-center space-y-2 min-w-[72px]">
+<div class="w-[72px] h-[72px] rounded-full p-0.5 bg-gradient-to-tr from-slate-700 to-transparent">
+<img alt="Tom Hardy" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="Portrait of a male actor with beard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLwHEOkJCjZ5lhcR_nHRMzxd4pGB5EATBBHw-daWIS5UTpa9xVbw7XQRPmp1t3gupC4v-4CsaCCAdNCCpqlA_M5G9uTsrJUWjCdnPEf4kvyqywM7coxy_hFEnVsJn6YyjpMzujIO2pxz_nIqcoAXbTO60eX4htarBGCV_E2qtRgGrnFF7S_Pct0Qx3nd_6SoThf-lsBhTpgOA1AXCKjFze4J_mFl4JNm_5vzlJyEV6FFbHi-QPvIzxY64h_dvzTeoB0iP9Xo5ovRfA"/>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-900 dark:text-white truncate w-20">Tom</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 truncate w-20">Eames</p>
+</div>
+</div>
+<!-- Actor 5 -->
+<div class="flex flex-col items-center space-y-2 min-w-[72px]">
+<div class="w-[72px] h-[72px] rounded-full p-0.5 bg-gradient-to-tr from-slate-700 to-transparent">
+<img alt="Ken Watanabe" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="Portrait of a female actor smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq_ZfKcI2dEEYjigmsMeGfSjSZ-1y0ylaphL9CZhXgiAdXHaUSnWd6TuLcx8yna-gqJ6zG2V38mvj4olX0seORU3ClS8M32ef34LQevIJt_5zmO9W57xSpMtBfJLqLkIywzxq47Bmw-yuhiQPdbHtFCOFBLG464en4Mcgo2hFsUMxEpR_NA8pU6SD3AYPdXFPu2UVgraLZ0hwc5NQh9875BGvoQca1R1lgiTumEkWrNXuL6jRyYpagzK6unlADgv_NY_veRKySEloz"/>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-900 dark:text-white truncate w-20">Marion</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 truncate w-20">Mal</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="absolute bottom-0 left-0 right-0 z-50 p-6 bg-gradient-to-t from-background-light via-background-light/95 to-transparent dark:from-background-dark dark:via-background-dark/95 pointer-events-none flex justify-center items-end h-32">
+<button class="pointer-events-auto w-full max-w-sm h-14 rounded-full bg-gradient-to-r from-blue-700 to-primary text-white font-bold text-lg shadow-[0_8px_20px_rgb(34_81_236_/_35%)] hover:shadow-[0_12px_24px_rgb(34_81_236_/_50%)] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group">
+<span>Book Tickets</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">confirmation_number</span>
+</button>
+</div>
+</div>
+</body></html>

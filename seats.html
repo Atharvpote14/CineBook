@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CineBook - Seat Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2251ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                        "surface-dark": "#1c1e27"
+                    },
+                    fontFamily: { display: ["Spline Sans", "sans-serif"] },
+                    borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col overflow-hidden text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-white">
+    <header class="flex items-center justify-between px-8 py-6 z-10 relative">
+        <a href="showtime.html" class="flex items-center justify-center size-10 rounded-full bg-surface-dark/50 hover:bg-surface-dark text-slate-100 transition-colors">
+            <span class="material-symbols-outlined">arrow_back_ios_new</span>
+        </a>
+        <div class="flex flex-col items-center">
+            <h1 id="movieTitle" class="text-lg font-bold tracking-tight"></h1>
+            <p id="showtimeInfo" class="text-xs text-primary font-medium tracking-wide uppercase mt-0.5"></p>
+        </div>
+        <span class="flex items-center justify-center size-10 rounded-full bg-surface-dark/50 text-slate-100"></span>
+    </header>
+    <main class="flex-1 flex flex-col relative w-full max-w-5xl mx-auto overflow-y-auto pb-32">
+        <div class="mt-8 mb-10 w-full px-8 flex flex-col items-center justify-center">
+            <div class="h-12 w-full rounded-t-[50%] border-b-4 border-primary opacity-80"></div>
+            <p class="text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase opacity-70">Screen This Way</p>
+        </div>
+        <div id="seatsGrid" class="flex flex-col items-center w-full px-8 gap-y-4"></div>
+        <div class="w-full flex justify-center gap-6 mt-12 mb-8">
+            <div class="flex items-center gap-2">
+                <div class="size-3 rounded-full border border-slate-600 bg-transparent"></div>
+                <span class="text-xs text-slate-400 font-medium">Available</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="size-3 rounded-full bg-primary"></div>
+                <span class="text-xs text-slate-400 font-medium">Selected</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="size-3 rounded-full bg-slate-700/50"></div>
+                <span class="text-xs text-slate-400 font-medium">Booked</span>
+            </div>
+        </div>
+    </main>
+    <div class="fixed bottom-0 left-0 w-full z-20">
+        <div class="w-full rounded-t-3xl p-6 flex flex-col gap-6 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 max-w-5xl mx-auto">
+            <div class="flex items-start justify-between">
+                <div class="flex flex-col gap-2">
+                    <span class="text-slate-400 text-sm font-medium">Selected Seats</span>
+                    <div class="flex gap-2">
+                        <span id="selectedSeats" class="h-8 px-3 rounded-full bg-surface-dark border border-slate-700 flex items-center justify-center text-sm font-bold text-white">None</span>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1 text-right">
+                    <span class="text-slate-400 text-sm font-medium">Total Price</span>
+                    <span id="totalPrice" class="text-2xl font-bold text-white">$0</span>
+                </div>
+            </div>
+            <button id="proceedBtn" class="w-full h-14 rounded-full bg-primary hover:bg-blue-600 active:scale-95 transition-all text-white font-bold text-lg flex items-center justify-center gap-2" onclick="proceedToCheckout()" disabled>
+                Proceed to Checkout
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineBook - Showtime Selection</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2251ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+<div class="px-4 h-16 flex items-center justify-between">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors group">
+<span class="material-symbols-outlined text-slate-800 dark:text-white group-hover:text-primary transition-colors">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white truncate">Select Showtime</h1>
+<button class="p-2 -mr-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-800 dark:text-white">more_vert</span>
+</button>
+</div>
+<!-- Date Selector (Sticky below header) -->
+<div class="pb-4 pt-2">
+<div class="flex items-center justify-between px-4 mb-2">
+<span class="text-sm font-semibold text-slate-500 dark:text-slate-400">October 2023</span>
+<div class="flex space-x-2">
+<button class="text-slate-400 hover:text-white"><span class="material-symbols-outlined text-sm">calendar_month</span></button>
+</div>
+</div>
+<div class="flex overflow-x-auto gap-3 px-4 scrollbar-hide snap-x">
+<!-- Active Date -->
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-20 bg-primary rounded-full snap-start shadow-lg shadow-primary/30 ring-2 ring-primary ring-offset-2 ring-offset-background-dark">
+<span class="text-xs font-medium text-white/80 mb-1">Sat</span>
+<span class="text-xl font-bold text-white">21</span>
+</button>
+<!-- Inactive Dates -->
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-20 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 snap-start hover:border-primary/50 transition-colors group">
+<span class="text-xs font-medium text-slate-500 group-hover:text-primary">Sun</span>
+<span class="text-xl font-bold text-slate-900 dark:text-slate-200 group-hover:text-white">22</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-20 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 snap-start hover:border-primary/50 transition-colors group">
+<span class="text-xs font-medium text-slate-500 group-hover:text-primary">Mon</span>
+<span class="text-xl font-bold text-slate-900 dark:text-slate-200 group-hover:text-white">23</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-20 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 snap-start hover:border-primary/50 transition-colors group">
+<span class="text-xs font-medium text-slate-500 group-hover:text-primary">Tue</span>
+<span class="text-xl font-bold text-slate-900 dark:text-slate-200 group-hover:text-white">24</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-20 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 snap-start hover:border-primary/50 transition-colors group">
+<span class="text-xs font-medium text-slate-500 group-hover:text-primary">Wed</span>
+<span class="text-xl font-bold text-slate-900 dark:text-slate-200 group-hover:text-white">25</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-14 h-20 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 snap-start hover:border-primary/50 transition-colors group">
+<span class="text-xs font-medium text-slate-500 group-hover:text-primary">Thu</span>
+<span class="text-xl font-bold text-slate-900 dark:text-slate-200 group-hover:text-white">26</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 pb-24 overflow-y-auto">
+<!-- Movie Info Card -->
+<div class="px-4 py-6">
+<div class="relative overflow-hidden rounded-2xl bg-slate-900 shadow-xl ring-1 ring-white/10">
+<!-- Background Blur -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 blur-xl" data-alt="Abstract blurred background of Dune movie poster colors" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5OscZWq5aoYqL8M1vHfLZYOHDBD-KiKebmaVUjV9rVThGzkUi6PrG3mVS9zkV04xxn7EtbGLXjgSdPmEL0jORjn-ck2WMZYrTugPrB6726itaC6yGMEQwXXjrxzRLFa-d94ZTL66baiG1pXUXo9j2sGP67nUxbcKpmBCm_LH46q_FPioL2J0d6f_576eJdU7Di-oivFQIGqLJi9RB1qrwxuW7X2WDaxB3_zGTiZzxOYxfjgGDdzZEZfzJ7xRIGoMAG83zVNUNRXnP');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+<div class="relative z-10 p-5 flex gap-4 items-center">
+<img alt="Dune: Part Two Movie Poster" class="w-20 h-28 object-cover rounded-lg shadow-lg ring-1 ring-white/20" data-alt="Movie poster for Dune: Part Two showing characters in desert setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRIM1DTIl7MWCQgX5mM152hBTIYpmxHY8t1FsoCmu6jHgQqUJ7HM1-1vQgq1wIwbMEpC8FlBpqDQja0Ip6ObiDC4cWJK1bjwTWYst9Nq9MKl95f3fZbn7nQrDJ8FHoIgFwYx5Yq9OiUE4f13esQqLPVQ7Be0ATu3SadkhbYpZ797-_UBomWJaCZMFPxLoy1Vr2RupeATLtXaehnMj2ohu1RQlHUMvEHL47Orl9vEluQ1Grc2a5NHH7H5ThiyrLl_W-UoSO8TPz0jwq"/>
+<div class="flex-1 min-w-0">
+<h2 class="text-xl font-bold text-white leading-tight mb-1 truncate">Dune: Part Two</h2>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/10 text-slate-300 border border-white/5">Sci-Fi</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/10 text-slate-300 border border-white/5">Adventure</span>
+</div>
+<div class="flex items-center text-slate-400 text-sm">
+<span class="material-symbols-outlined text-[16px] mr-1">schedule</span>
+                            2h 46m
+                            <span class="mx-2 text-slate-600">•</span>
+<span class="material-symbols-outlined text-[16px] mr-1 text-yellow-500">star</span>
+                            8.8
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Theaters List -->
+<div class="flex flex-col gap-6 px-4">
+<!-- Theater Card 1 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">AMC Metreon 16</h3>
+<div class="flex items-center text-slate-500 text-sm">
+<span class="material-symbols-outlined text-[16px] mr-1 text-primary">location_on</span>
+                            0.4 mi away
+                        </div>
+</div>
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined text-slate-400">favorite</span>
+</div>
+</div>
+<div class="mb-4">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">IMAX with Laser</span>
+<div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all ring-1 ring-transparent hover:ring-primary/50">
+                            10:30 AM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 text-sm font-medium cursor-not-allowed line-through decoration-slate-400">
+                            1:45 PM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-primary text-white text-sm font-medium shadow-lg shadow-primary/25 ring-2 ring-primary ring-offset-2 ring-offset-slate-900">
+                            5:00 PM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            8:30 PM
+                        </button>
+</div>
+</div>
+</div>
+<!-- Theater Card 2 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Regal Stonestown</h3>
+<div class="flex items-center text-slate-500 text-sm">
+<span class="material-symbols-outlined text-[16px] mr-1 text-primary">location_on</span>
+                            3.2 mi away
+                        </div>
+</div>
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined text-slate-400">favorite</span>
+</div>
+</div>
+<div class="mb-4">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Standard Digital</span>
+<div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            11:00 AM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            2:15 PM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            6:30 PM
+                        </button>
+</div>
+</div>
+<div class="mb-2">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Dolby Cinema</span>
+<div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            12:00 PM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            3:45 PM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            7:15 PM
+                        </button>
+<button class="py-2.5 px-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium hover:bg-primary hover:text-white transition-all">
+                            10:30 PM
+                        </button>
+</div>
+</div>
+</div>
+<!-- Theater Card 3 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm opacity-60">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Alamo Drafthouse</h3>
+<div class="flex items-center text-slate-500 text-sm">
+<span class="material-symbols-outlined text-[16px] mr-1 text-primary">location_on</span>
+                            5.1 mi away
+                        </div>
+</div>
+</div>
+<div class="flex justify-center items-center py-4 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<span class="text-sm font-medium text-slate-500">No showtimes available today</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 pb-8 z-50 shadow-[0_-5px_20px_-5px_rgba(0,0,0,0.3)]">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Selected</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">AMC Metreon 16 • 5:00 PM</span>
+</div>
+<span class="text-lg font-bold text-primary">$18.50</span>
+</div>
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-4 rounded-full shadow-lg shadow-primary/40 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+            Select Seats
+            <span class="material-symbols-outlined text-sm font-bold">arrow_forward</span>
+</button>
+</div>
+</body></html>

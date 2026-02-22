@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineBook - Seat Selection</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2251ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422", // Deep charcoal
+                        "surface-dark": "#1c1e27", // Slightly lighter for cards
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    boxShadow: {
+                        "glow": "0 0 20px -5px var(--tw-shadow-color)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Screen curve effect */
+        .screen-curve {
+            box-shadow: 0 15px 30px -10px rgba(34, 81, 236, 0.4);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.1) 100%);
+            transform: perspective(400px) rotateX(-5deg) scale(0.95);
+            border-bottom: 4px solid #2251ec;
+            opacity: 0.8;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(16, 20, 34, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col overflow-hidden text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-white">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pt-6 z-10 relative">
+<button class="flex items-center justify-center size-10 rounded-full bg-surface-dark/50 hover:bg-surface-dark text-slate-100 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-lg font-bold tracking-tight">Dune: Part Two</h1>
+<p class="text-xs text-primary font-medium tracking-wide uppercase mt-0.5">19:30 • Dolby Atmos</p>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-surface-dark/50 hover:bg-surface-dark text-slate-100 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative w-full max-w-md mx-auto overflow-y-auto no-scrollbar pb-32">
+<!-- Screen Indicator -->
+<div class="mt-8 mb-10 w-full px-8 flex flex-col items-center justify-center">
+<!-- Curved Screen Visual -->
+<div class="h-12 w-full rounded-t-[50%] screen-curve relative mb-6"></div>
+<p class="text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase opacity-70">Screen This Way</p>
+</div>
+<!-- Seat Map -->
+<div class="flex flex-col items-center w-full px-4 gap-y-3 sm:gap-y-4">
+<!-- Row A -->
+<div class="flex gap-2 sm:gap-3 items-center">
+<span class="w-4 text-xs font-medium text-slate-500 text-right mr-1">A</span>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">1</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">2</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">3</button>
+<button class="size-9 sm:size-10 rounded-full bg-slate-800 text-slate-500 cursor-not-allowed flex items-center justify-center text-xs opacity-50 font-bold">4</button>
+<button class="size-9 sm:size-10 rounded-full bg-slate-800 text-slate-500 cursor-not-allowed flex items-center justify-center text-xs opacity-50 font-bold">5</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">6</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">7</button>
+</div>
+<!-- Row B -->
+<div class="flex gap-2 sm:gap-3 items-center">
+<span class="w-4 text-xs font-medium text-slate-500 text-right mr-1">B</span>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">1</button>
+<button class="size-9 sm:size-10 rounded-full border-none bg-primary text-white shadow-glow shadow-primary/50 scale-110 flex items-center justify-center text-xs font-bold transition-all relative">
+                    2
+                    <div class="absolute -top-1 -right-1 bg-white size-3 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[10px] font-bold">check</span>
+</div>
+</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border-none bg-primary text-white shadow-glow shadow-primary/50 scale-110 flex items-center justify-center text-xs font-bold transition-all relative">
+                    3
+                    <div class="absolute -top-1 -right-1 bg-white size-3 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[10px] font-bold">check</span>
+</div>
+</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">4</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">5</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full bg-slate-800 text-slate-500 cursor-not-allowed flex items-center justify-center text-xs opacity-50 font-bold">6</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">7</button>
+</div>
+<!-- Row C -->
+<div class="flex gap-2 sm:gap-3 items-center">
+<span class="w-4 text-xs font-medium text-slate-500 text-right mr-1">C</span>
+<button class="size-9 sm:size-10 rounded-full bg-slate-800 text-slate-500 cursor-not-allowed flex items-center justify-center text-xs opacity-50 font-bold">1</button>
+<button class="size-9 sm:size-10 rounded-full bg-slate-800 text-slate-500 cursor-not-allowed flex items-center justify-center text-xs opacity-50 font-bold">2</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">3</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">4</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">5</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">6</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">7</button>
+</div>
+<!-- Row D -->
+<div class="flex gap-2 sm:gap-3 items-center">
+<span class="w-4 text-xs font-medium text-slate-500 text-right mr-1">D</span>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">1</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">2</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">3</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">4</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">5</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">6</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">7</button>
+</div>
+<!-- Row E -->
+<div class="flex gap-2 sm:gap-3 items-center">
+<span class="w-4 text-xs font-medium text-slate-500 text-right mr-1">E</span>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">1</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">2</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">3</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">4</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">5</button>
+<div class="w-4"></div> <!-- Aisle -->
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">6</button>
+<button class="size-9 sm:size-10 rounded-full border border-slate-600 bg-transparent text-slate-300 hover:bg-slate-800 flex items-center justify-center text-xs transition-all">7</button>
+</div>
+</div>
+<!-- Legend -->
+<div class="w-full flex justify-center gap-6 mt-12 mb-8">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full border border-slate-600 bg-transparent"></div>
+<span class="text-xs text-slate-400 font-medium">Available</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-primary shadow-glow shadow-primary/50"></div>
+<span class="text-xs text-slate-400 font-medium">Selected</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-slate-700/50"></div>
+<span class="text-xs text-slate-400 font-medium">Booked</span>
+</div>
+</div>
+</main>
+<!-- Bottom Sticky Summary Panel (Glassmorphism) -->
+<div class="fixed bottom-0 left-0 w-full z-20">
+<div class="glass-panel w-full rounded-t-3xl p-6 sm:p-8 flex flex-col gap-6 shadow-glass">
+<!-- Summary Details -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-2">
+<span class="text-slate-400 text-sm font-medium">Selected Seats</span>
+<div class="flex gap-2">
+<div class="h-8 px-3 rounded-full bg-surface-dark border border-slate-700 flex items-center justify-center text-sm font-bold text-white">B2</div>
+<div class="h-8 px-3 rounded-full bg-surface-dark border border-slate-700 flex items-center justify-center text-sm font-bold text-white">B3</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 text-right">
+<span class="text-slate-400 text-sm font-medium">Total Price</span>
+<span class="text-2xl font-bold text-white">$28.00</span>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-14 rounded-full bg-primary hover:bg-blue-600 active:scale-95 transition-all text-white font-bold text-lg shadow-glow shadow-primary/40 flex items-center justify-center gap-2 group">
+                Proceed to Checkout
+                <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

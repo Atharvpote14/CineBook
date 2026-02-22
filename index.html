@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CineBook Home Page</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2251ec",
+                        "primary-dark": "#1a3fc0",
+                        accent: "#EF4444",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0B1120",
+                        "surface-dark": "#151b2d",
+                        glass: "rgba(30, 41, 59, 0.7)"
+                    },
+                    fontFamily: {
+                        display: ["Spline Sans", "sans-serif"],
+                        body: ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { DEFAULT: "1rem", lg: "1.5rem", xl: "2rem", "2xl": "2.5rem", full: "9999px" }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white pb-24">
+    <header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white">
+                <span class="material-symbols-outlined text-2xl">local_activity</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">CineBook</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <button id="notificationBtn" class="relative p-2 rounded-full text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-background-light dark:border-background-dark"></span>
+            </button>
+            <button class="w-9 h-9 rounded-full overflow-hidden border-2 border-slate-200 dark:border-slate-700">
+                <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG-vrcGKF49z9nklBzEeWe85MJssFuxGYgTcNjFkEJZzK7ofAHxjHkWHZEIGUHd2mqSNv1yI7jaSoe2oA3PXisVwlSgU5qdhejaOuEWZ1_1Gx3BbM0iXFb-uemGUkJat1uPRVWmwpq5IC97nH34VGHv9fOFgOwqvXFsjXO12IZOPwMUBkBg8QhM-uyrNN8eJJMMHukgGMEgKnrjIPdvR44k7ThhgMZ42dpeiZc7Vow6CSpSqjMi70re0jh7G7eTzJYKKWthQ5kW0eP"/>
+            </button>
+        </div>
+    </header>
+    <main class="flex-1 w-full max-w-md mx-auto sm:max-w-xl md:max-w-2xl lg:max-w-4xl xl:max-w-6xl">
+        <section class="px-4 py-6 w-full">
+            <div class="relative w-full h-[460px] rounded-2xl overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('images/Trending Now.png');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-col gap-4">
+                    <span class="inline-flex w-fit px-3 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">Trending Now</span>
+                    <h2 class="text-4xl font-black leading-tight text-white sm:text-5xl">Book Movie<br/>Tickets Instantly</h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-sm">Experience the magic of cinema. Secure the best seats for the latest blockbusters.</p>
+                    <div class="flex gap-3 mt-2">
+                        <a href="#now-showing" class="flex-1 bg-primary hover:bg-primary-dark text-white h-12 rounded-full font-semibold transition-colors flex items-center justify-center gap-2">
+                            <span>Book Now</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                        <button class="h-12 w-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                            <span class="material-symbols-outlined">play_arrow</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="now-showing" class="px-4 py-4">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Now Showing</h3>
+                <a class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors" href="#">See All</a>
+            </div>
+            <div id="moviesGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6"></div>
+        </section>
+    </main>
+    <nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#1c1e27]/90 dark:bg-[#111318]/90 backdrop-blur-lg border-t border-slate-200 dark:border-[#282c39]">
+        <div class="flex justify-around items-center px-4 pt-2 pb-6 max-w-6xl mx-auto">
+            <a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+                <div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+                    <span class="material-symbols-outlined text-primary text-[28px] filled">home</span>
+                </div>
+                <span class="text-[10px] font-medium text-primary">Home</span>
+            </a>
+            <a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+                <div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+                    <span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[28px]">movie</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Movies</span>
+            </a>
+            <a class="group relative -top-6 flex flex-col items-center gap-1" href="#">
+                <div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary shadow-lg shadow-primary/40 transition-transform group-hover:scale-110 group-active:scale-95">
+                    <span class="material-symbols-outlined text-white text-[32px]">confirmation_number</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors -mt-1">Tickets</span>
+            </a>
+            <a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+                <div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+                    <span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[28px]">favorite</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Favorites</span>
+            </a>
+            <a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+                <div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+                    <span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[28px]">account_circle</span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Profile</span>
+            </a>
+        </div>
+    </nav>
+    <div id="notificationModal" class="fixed inset-0 z-50 hidden">
+        <div id="notificationOverlay" class="absolute inset-0 bg-black/50"></div>
+        <div class="relative mx-auto mt-24 w-full max-w-xl rounded-2xl bg-white dark:bg-[#1c1e27] p-6 shadow-xl ring-1 ring-slate-200 dark:ring-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Your Bookings</h3>
+                <button id="notificationClose" class="size-9 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="bookingsList" class="flex flex-col gap-3"></div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

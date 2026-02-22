@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CineBook Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2251ec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101422"
+            },
+            fontFamily: {
+              display: ["Spline Sans", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white">
+    <header class="flex items-center justify-between px-8 py-6">
+        <a href="seats.html" class="inline-flex items-center justify-center w-12 h-12 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+            <span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back</span>
+        </a>
+        <h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">Checkout</h2>
+        <span class="w-12"></span>
+    </header>
+    <main class="w-full max-w-6xl mx-auto px-8 pb-24">
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="order-2 lg:order-1">
+                <h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight mb-4">Contact Info</h3>
+                <form id="checkoutForm" class="flex flex-col gap-4">
+                    <label class="group flex flex-col gap-2">
+                        <span class="text-slate-700 dark:text-slate-300 text-sm font-semibold ml-1">Full Name</span>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 dark:text-slate-500">person</span>
+                            <input class="form-input w-full rounded-full border-0 bg-white dark:bg-[#1c1e27] py-3.5 pl-12 pr-4 text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-primary" placeholder="John Doe" type="text" name="name" required/>
+                        </div>
+                    </label>
+                    <label class="group flex flex-col gap-2">
+                        <span class="text-slate-700 dark:text-slate-300 text-sm font-semibold ml-1">Email Address</span>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 dark:text-slate-500">mail</span>
+                            <input class="form-input w-full rounded-full border-0 bg-white dark:bg-[#1c1e27] py-3.5 pl-12 pr-4 text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-primary" placeholder="john@example.com" type="email" name="email" required/>
+                        </div>
+                    </label>
+                    <label class="group flex flex-col gap-2">
+                        <span class="text-slate-700 dark:text-slate-300 text-sm font-semibold ml-1">Phone Number</span>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 dark:text-slate-500">call</span>
+                            <input class="form-input w-full rounded-full border-0 bg-white dark:bg-[#1c1e27] py-3.5 pl-12 pr-4 text-slate-900 dark:text-white ring-1 ring-slate-200 dark:ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-primary" placeholder="+1 (555) 000-0000" type="tel" name="phone" required/>
+                        </div>
+                    </label>
+                    <button type="submit" class="inline-flex w-full items-center justify-between rounded-full bg-primary px-6 py-4 text-white shadow-lg">
+                        <span class="text-base font-bold">Confirm Booking</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </form>
+            </div>
+            <div class="order-1 lg:order-2">
+                <h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight mb-4">Booking Summary</h3>
+                <div class="flex flex-col gap-0 rounded-xl bg-white dark:bg-[#1c1e27] shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 overflow-hidden">
+                    <div class="flex items-start gap-6 p-6">
+                        <div class="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg bg-slate-800 shadow-md">
+                            <img id="summaryPoster" class="absolute inset-0 w-full h-full object-cover" alt="Movie Poster"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        </div>
+                        <div class="flex flex-col justify-between py-1 flex-1">
+                            <div>
+                                <h4 id="summaryMovie" class="text-slate-900 dark:text-white text-xl font-bold leading-tight">--</h4>
+                                <div class="mt-2 flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm font-medium">
+                                    <span id="summaryShowtime">--</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-600 dark:text-[#9da3b9] text-sm">
+                                <span class="material-symbols-outlined">event_seat</span>
+                                <span id="summarySeats">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mx-6 h-px bg-slate-100 dark:bg-slate-700 border-t border-dashed border-slate-300 dark:border-slate-600"></div>
+                    <div class="flex items-center justify-between p-6 bg-slate-50 dark:bg-[#232631]">
+                        <span class="text-slate-500 dark:text-[#9da3b9] text-sm font-medium">Total Price</span>
+                        <span id="summaryPrice" class="text-primary text-2xl font-bold tracking-tight">$0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

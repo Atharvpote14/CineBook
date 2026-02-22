@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CineBook - Showtime Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2251ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422"
+                    },
+                    fontFamily: { display: ["Spline Sans", "sans-serif"] },
+                    borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
+    <header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="px-4 h-16 flex items-center justify-between">
+            <a href="movie.html" class="p-2 -ml-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                <span class="material-symbols-outlined text-slate-800 dark:text-white">arrow_back</span>
+            </a>
+            <h1 class="text-lg font-bold text-slate-900 dark:text-white truncate">Select Showtime</h1>
+            <span class="p-2 -mr-2 rounded-full"></span>
+        </div>
+    </header>
+    <main class="flex-1 pb-24 overflow-y-auto">
+        <div class="px-4 py-6">
+            <div class="relative overflow-hidden rounded-2xl bg-slate-900 ring-1 ring-white/10">
+                <div class="relative z-10 p-5">
+                    <h2 id="movieTitle" class="text-xl font-bold text-white leading-tight mb-1"></h2>
+                    <div id="movieInfo" class="flex items-center text-slate-400 text-sm"></div>
+                </div>
+            </div>
+        </div>
+        <div class="px-4">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Today's Showtimes</h3>
+            <div id="showtimesGrid" class="grid grid-cols-4 gap-3"></div>
+        </div>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

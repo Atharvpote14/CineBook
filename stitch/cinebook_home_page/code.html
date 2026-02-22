@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineBook Home Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2251ec",
+                        "primary-dark": "#1a3fc0",
+                        "accent": "#EF4444",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0B1120", // Deep Navy as requested
+                        "surface-dark": "#151b2d", // Slightly lighter for cards
+                        "glass": "rgba(30, 41, 59, 0.7)",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Spline Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for genre list */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white pb-24">
+<!-- Header / Top Nav -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-2xl">local_activity</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">CineBook</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 rounded-full text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-background-light dark:border-background-dark"></span>
+</button>
+<button class="w-9 h-9 rounded-full overflow-hidden border-2 border-slate-200 dark:border-slate-700">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG-vrcGKF49z9nklBzEeWe85MJssFuxGYgTcNjFkEJZzK7ofAHxjHkWHZEIGUHd2mqSNv1yI7jaSoe2oA3PXisVwlSgU5qdhejaOuEWZ1_1Gx3BbM0iXFb-uemGUkJat1uPRVWmwpq5IC97nH34VGHv9fOFgOwqvXFsjXO12IZOPwMUBkBg8QhM-uyrNN8eJJMMHukgGMEgKnrjIPdvR44k7ThhgMZ42dpeiZc7Vow6CSpSqjMi70re0jh7G7eTzJYKKWthQ5kW0eP"/>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto sm:max-w-xl md:max-w-2xl lg:max-w-4xl xl:max-w-6xl">
+<!-- Hero Section -->
+<section class="px-4 py-6 w-full">
+<div class="relative w-full h-[460px] rounded-2xl overflow-hidden group">
+<!-- Hero Background Image -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Cinematic movie theater screen glowing in dark" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCKRbGQBieVUJiUIRGMoGPXiUSQbBbH1qYoWDibPF1BAgjjCV1DvEjBnInyrNpU03Ff9M65v1iqry6-sKCOeTzp2nCQPuEN2C-Dw-6gPcD-BAZLJ-j6EqKImW1jjAS-iXvjgIwxGYRb-Lwe4soIfMbR5-ofkVawRUJGE1T9xb7zp5E_gg6wr0ZGjo5HDaARivyXENKko6NXUXHj11fDhuusNP-Zs8BKQUiPE9jNKa4iM2jyLX13G24j-cJVCu3Tq3H3lBShpmB279iW');">
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-transparent"></div>
+<!-- Content -->
+<div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-col gap-4">
+<span class="inline-flex w-fit px-3 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">Trending Now</span>
+<h2 class="text-4xl font-black leading-tight text-white sm:text-5xl">
+                        Book Movie<br/>Tickets Instantly
+                    </h2>
+<p class="text-slate-300 text-sm sm:text-base max-w-sm line-clamp-2">
+                        Experience the magic of cinema. Secure the best seats for the latest blockbusters before they sell out.
+                    </p>
+<div class="flex gap-3 mt-2">
+<button class="flex-1 bg-primary hover:bg-primary-dark text-white h-12 rounded-full font-semibold transition-colors flex items-center justify-center gap-2">
+<span>Book Now</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="h-12 w-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Search & Filter -->
+<section class="px-4 pb-2 sticky top-[72px] z-40 bg-background-light dark:bg-background-dark pt-2">
+<!-- Search Bar -->
+<div class="relative w-full mb-4">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">search</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3.5 bg-white dark:bg-surface-dark border-none rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-primary shadow-lg shadow-black/5 dark:shadow-black/20" placeholder="Search movies, cinemas, genres..." type="text"/>
+<button class="absolute inset-y-0 right-2 pr-2 flex items-center">
+<div class="p-1.5 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-500 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+</button>
+</div>
+<!-- Categories / Chips -->
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 mask-linear-fade">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white font-medium text-sm whitespace-nowrap shadow-md shadow-primary/20 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+                    All
+                </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm whitespace-nowrap hover:border-primary/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                    Action
+                </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm whitespace-nowrap hover:border-primary/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]">theater_comedy</span>
+                    Comedy
+                </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm whitespace-nowrap hover:border-primary/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]">skull</span>
+                    Horror
+                </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm whitespace-nowrap hover:border-primary/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[18px]">science</span>
+                    Sci-Fi
+                </button>
+</div>
+</section>
+<!-- Now Showing Grid -->
+<section class="px-4 py-4">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Now Showing</h3>
+<a class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors" href="#">See All</a>
+</div>
+<div class="grid grid-cols-2 gap-4 sm:gap-6">
+<!-- Movie Card 1 -->
+<div class="group relative rounded-2xl overflow-hidden bg-surface-dark aspect-[2/3]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Dune like desert movie poster" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAttd-CGBhHPL8ScJRp0qp3eHol7AXbsRBVaj5WvRjo6cn4o2bY9P92qj9qwWT4VqQS53PIctSvNM3w_8vua_B3CXr8wPSDmjZDntN-p2iFROEoIQlctHUsb8EcCICUIOBKOZJhPeLoxEDmzvvZpGbr7RfriJxzj09w9HIVBuysIhN8oRYxVDaxs2BMVMK9JCBvqpDvFuX1F7OmpRxG97QFd_f7HUPLuIjEkdqk87Z7cP2_L4q-PyKioIsd4Hy0OchnvqWuyLWyHBSO');">
+</div>
+<div class="absolute top-3 left-3 bg-white/20 backdrop-blur-md px-2 py-1 rounded-lg text-xs font-bold text-white border border-white/10">
+                        IMAX
+                    </div>
+<!-- Glassmorphism Overlay -->
+<div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
+<div class="bg-white/10 backdrop-blur-md border border-white/10 p-3 rounded-xl">
+<h4 class="text-white font-bold text-lg leading-tight truncate">Dune: Part Two</h4>
+<div class="flex items-center gap-1 mt-1 mb-3">
+<span class="material-symbols-outlined text-yellow-400 text-sm fill-current">star</span>
+<span class="text-slate-200 text-xs font-medium">4.8 (12k)</span>
+<span class="mx-1 text-slate-400 text-[10px]">•</span>
+<span class="text-slate-300 text-xs">2h 46m</span>
+</div>
+<button class="w-full h-9 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-colors">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+<!-- Movie Card 2 -->
+<div class="group relative rounded-2xl overflow-hidden bg-surface-dark aspect-[2/3]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Action movie with neon lights poster" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBu1Um3F3fdBOH1CIHB5BRgsuFo0-YVIIZ3-OrXzW6sWlMpDlxG74Hfr9cZi30K6fL65XCk5sC9Cwk0xRTqmhuIZ6P0UXnNHUyXQsonkT71CvDfYxqnel6byJnYtX5WhK8S_DEJFAlml6jt4N5PNc004dzmHtCua3h4KFb6nVLB9jTlBfgtRskPp9jAs2BugQceEqOaprxm_7R3EOoUqbPO-92TZ9uf6gvCdNOGhbRi27byDj6L2utHIna_M6T43Ertc1K0xPkLmhel');">
+</div>
+<div class="absolute top-3 right-3 bg-accent text-white px-2 py-1 rounded-lg text-xs font-bold shadow-lg shadow-accent/20">
+                        Hot
+                    </div>
+<!-- Glassmorphism Overlay -->
+<div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
+<div class="bg-white/10 backdrop-blur-md border border-white/10 p-3 rounded-xl">
+<h4 class="text-white font-bold text-lg leading-tight truncate">Cyber Run</h4>
+<div class="flex items-center gap-1 mt-1 mb-3">
+<span class="material-symbols-outlined text-yellow-400 text-sm fill-current">star</span>
+<span class="text-slate-200 text-xs font-medium">4.5 (8.2k)</span>
+<span class="mx-1 text-slate-400 text-[10px]">•</span>
+<span class="text-slate-300 text-xs">1h 55m</span>
+</div>
+<button class="w-full h-9 bg-accent hover:bg-red-600 text-white text-sm font-semibold rounded-lg transition-colors">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+<!-- Movie Card 3 -->
+<div class="group relative rounded-2xl overflow-hidden bg-surface-dark aspect-[2/3]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Abstract colorful animated movie poster" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1-0JIPZ3yQr28r8cgYdA1MViNYea6TYl3itpkl4hwUhcQG47EPfXrLA50RbK-S9fs2IvCzGFxbsnNfiebGJ8o-bUK4lzUcSADErZph8r1oQlnGtF99_Sb11SOpTk-ivxsfuREFpPe9zHKfqdlbf8kBZVEUdUpprhM3E7SnCUqajzbIaJLGfw6Nf2nThSD-hhmpSc-STUbIP6xkOy366mgNav1_OS0YT6I4Ev673stoPNxR7hA832feOz5tQVLbQ-K1zmKkNJmcn9a');">
+</div>
+<!-- Glassmorphism Overlay -->
+<div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
+<div class="bg-white/10 backdrop-blur-md border border-white/10 p-3 rounded-xl">
+<h4 class="text-white font-bold text-lg leading-tight truncate">The Pandas</h4>
+<div class="flex items-center gap-1 mt-1 mb-3">
+<span class="material-symbols-outlined text-yellow-400 text-sm fill-current">star</span>
+<span class="text-slate-200 text-xs font-medium">4.6 (5k)</span>
+<span class="mx-1 text-slate-400 text-[10px]">•</span>
+<span class="text-slate-300 text-xs">1h 42m</span>
+</div>
+<button class="w-full h-9 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-colors">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+<!-- Movie Card 4 -->
+<div class="group relative rounded-2xl overflow-hidden bg-surface-dark aspect-[2/3]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Dramatic thriller movie poster dark tones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFaZrfyevq26apG6uLQtcoIWrIzN4FZy6bt8MAkJ1ZesZjAWY071p5pW_FK6NIe2wPTChUxn1O1O82a3LJoBa1AEANXhyrHCXj0OFe5TnsYTlKPH4TkFZ4A0bxQg_NCM-qbrKoRgqd-gXrlHlVy-R92q8GPrgxqjnb64yFeIgKHRvtCqc4RrPbsEfmF2_zivaXVpWWWgs3UOTVxTks2woDEHWKo97ELmz28qkqSQGKr1GsfFFasHZWn8x8ciAaGKURYdUObQjcoiBb');">
+</div>
+<!-- Glassmorphism Overlay -->
+<div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
+<div class="bg-white/10 backdrop-blur-md border border-white/10 p-3 rounded-xl">
+<h4 class="text-white font-bold text-lg leading-tight truncate">Silent Echo</h4>
+<div class="flex items-center gap-1 mt-1 mb-3">
+<span class="material-symbols-outlined text-yellow-400 text-sm fill-current">star</span>
+<span class="text-slate-200 text-xs font-medium">4.2 (3.1k)</span>
+<span class="mx-1 text-slate-400 text-[10px]">•</span>
+<span class="text-slate-300 text-xs">2h 10m</span>
+</div>
+<button class="w-full h-9 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg transition-colors">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Promo Banner -->
+<section class="px-4 py-6">
+<div class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+<div class="relative z-10 text-center sm:text-left">
+<h3 class="text-2xl font-bold text-white mb-2">Popcorn Combo Deal!</h3>
+<p class="text-purple-100 text-sm mb-4">Get 50% off on large popcorn with every 2 tickets booked.</p>
+<button class="px-6 py-2.5 bg-white text-primary font-bold rounded-full text-sm hover:bg-slate-100 transition-colors">
+                        Claim Offer
+                    </button>
+</div>
+<div class="relative z-0 w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 flex items-center justify-center bg-white/20 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-5xl sm:text-6xl text-white">lunch_dining</span>
+</div>
+<!-- Abstract Circles Decoration -->
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-400/20 rounded-full blur-2xl"></div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#1c1e27]/90 dark:bg-[#111318]/90 backdrop-blur-lg border-t border-slate-200 dark:border-[#282c39]">
+<div class="flex justify-around items-center px-4 pt-2 pb-6 max-w-md mx-auto sm:max-w-xl md:max-w-2xl lg:max-w-4xl">
+<a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+<div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary text-[28px] filled">home</span>
+</div>
+<span class="text-[10px] font-medium text-primary">Home</span>
+</a>
+<a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+<div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[28px]">movie</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Movies</span>
+</a>
+<!-- Floating Main Action Button -->
+<a class="group relative -top-6 flex flex-col items-center gap-1" href="#">
+<div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary shadow-lg shadow-primary/40 transition-transform group-hover:scale-110 group-active:scale-95">
+<span class="material-symbols-outlined text-white text-[32px]">confirmation_number</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors -mt-1">Tickets</span>
+</a>
+<a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+<div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[28px]">favorite</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Favorites</span>
+</a>
+<a class="group flex flex-col items-center gap-1 min-w-[64px]" href="#">
+<div class="relative flex items-center justify-center p-1 rounded-xl transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white transition-colors text-[28px]">account_circle</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-white transition-colors">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

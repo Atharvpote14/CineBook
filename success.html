@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CineBook - Booking Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2251ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422"
+                    },
+                    fontFamily: { display: ["Spline Sans", "sans-serif"] },
+                    borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white">
+    <header class="flex items-center justify-between px-8 py-6">
+        <a href="index.html" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-slate-500 dark:text-slate-400">close</span>
+        </a>
+        <span class="w-12"></span>
+    </header>
+    <main class="w-full max-w-6xl mx-auto px-8 pb-24">
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div class="flex flex-col items-start">
+                <div class="relative mb-6">
+                    <div class="relative bg-gradient-to-br from-primary to-blue-600 rounded-full w-24 h-24 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white !text-5xl">check_circle</span>
+                    </div>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-2">Booking Successful</h1>
+                <p class="text-slate-500 dark:text-slate-400 font-medium mb-6">Your tickets are ready</p>
+                <a class="inline-flex items-center gap-2 text-sm text-primary font-medium" href="index.html">
+                    <span>Back to Home</span>
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+            <div>
+                <div class="w-full bg-white dark:bg-[#1c1e27] rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-800">
+                    <div class="p-6 flex gap-6">
+                        <div class="relative w-28 h-40 shrink-0 rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <img id="successPoster" class="absolute inset-0 w-full h-full object-cover" alt="Movie Poster"/>
+                        </div>
+                        <div class="flex flex-col justify-between py-1 flex-1">
+                            <div>
+                                <h2 id="movieName" class="text-2xl font-bold leading-tight mb-1">--</h2>
+                                <div class="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-bold">
+                                    <span class="material-symbols-outlined text-primary">schedule</span>
+                                    <span id="showTime">--</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-bold">
+                                <span class="material-symbols-outlined text-primary">event_seat</span>
+                                <span id="seatNumbers">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="grid grid-cols-2 gap-y-4 gap-x-2">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-slate-400 dark:text-slate-500 font-medium mb-0.5">Booking ID</span>
+                                <span id="bookingId" class="text-lg font-mono font-bold text-primary tracking-wide">--</span>
+                            </div>
+                            <div class="flex flex-col text-right">
+                                <span class="text-xs text-slate-400 dark:text-slate-500 font-medium mb-0.5">Total</span>
+                                <span id="totalAmount" class="text-lg font-bold">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>
